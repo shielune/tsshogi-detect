@@ -72,6 +72,8 @@ export interface FormationDefinition {
   /** 親分類 (カニ囲い等)。親自身も定義として存在することがある。 */
   readonly parent?: string
   readonly side?: FormationSide
+  /** 成立局面の相手の飛車の筋。指定なし・either は戦型を問わない。 */
+  readonly opponentStyle?: FormationSide
   /**
    * 盤の形を持たない分類の節 (`category: true`)。`振り飛車` `居飛車` のような、
    * 9x9 の升では書けない概念を系統の途中に置くための節で、**検出としては出てこない**。

@@ -173,6 +173,7 @@ function definition(parsed: ParsedDefinition): string {
     lines.push(`    aliases: [${parsed.aliases.map((alias) => quote(alias)).join(', ')}],`)
   }
   if (parsed.parent !== null) lines.push(`    parent: ${quote(parsed.parent)},`)
+  if (parsed.opponentStyle !== null) lines.push(`    opponentStyle: ${quote(parsed.opponentStyle)},`)
   if (parsed.side !== null) lines.push(`    side: ${quote(parsed.side)},`)
   if (parsed.category) lines.push('    category: true,')
   if (parsed.plyEq !== null) lines.push(`    plyEq: ${parsed.plyEq},`)

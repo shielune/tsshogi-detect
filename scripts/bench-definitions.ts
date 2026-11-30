@@ -92,6 +92,7 @@ function buildDefinition(parsed: ParsedDefinition): FormationDefinition {
     ...(parsed.plyMax !== null ? { plyMax: parsed.plyMax } : {}),
     ...(parsed.evaluateAtGameEnd ? { evaluateAtGameEnd: true } : {}),
     ...(parsed.priority !== null ? { priority: parsed.priority } : {}),
+    ...(parsed.opponentStyle !== null ? { opponentStyle: parsed.opponentStyle } : {}),
     ...(parsed.noDrop ? { noDrop: true } : {}),
     ...(parsed.bishopExchange !== null ? { bishopExchange: parsed.bishopExchange } : {}),
     ...(parsed.finishMoves.length > 0

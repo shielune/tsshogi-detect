@@ -139,6 +139,7 @@ export type Section = {
   parent: string | null
   aliases: string[]
   side: FormationSide | null
+  opponentStyle: FormationSide | null
   category: boolean
   /** カテゴリと両立しないヘッダの出現。カテゴリのときだけ finalizeSection が咎める。 */
   conditionHeaders: { key: string; line: number }[]
@@ -161,6 +162,7 @@ export function newSection(): Section {
     parent: null,
     aliases: [],
     side: null,
+    opponentStyle: null,
     category: false,
     conditionHeaders: [],
     plyEq: null,
@@ -184,6 +186,7 @@ export const CATEGORY_FORBIDDEN: ReadonlySet<string> = new Set([
   'board',
   'hand',
   'opponent_hand',
+  'opponent_style',
   'ply',
   'unmoved',
   'visited',
@@ -224,14 +227,15 @@ export function applyHeader(section: Section, key: string, value: string, lineNo
       .split(',')
       .map((s) => s.trim())
       .filter((s) => s !== '')
-  } else if (key === 'side') {
+  } else if (key === 'side' || key === 'opponent_style') {
     if (value !== 'ibisha' && value !== 'furibisha' && value !== 'either') {
       throw new DefinitionSyntaxError(
-        `side must be ibisha|furibisha|either, got "${value}"`,
+        `${key} must be ibisha|furibisha|either, got "${value}"`,
         lineNo,
       )
     }
-    section.side = value
+    if (key === 'opponent_style') section.opponentStyle = value
+    else section.side = value
   } else if (key === 'board') {
     for (const token of value.split(/\s+/).filter((t) => t !== '')) {
       section.extras.push(cell('pieceAnywhere', { pieceTypes: [pieceTypeOf(token, lineNo)] }))

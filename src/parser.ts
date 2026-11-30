@@ -8,7 +8,7 @@
 // ファイル仕様:
 // - `=== name: <名前>` でセクション開始
 // - グリッドより前に `key: value` のヘッダを置ける
-//   (parent / aliases / side / category / board / hand / ply / unmoved / visited /
+//   (parent / aliases / side / opponent_style / category / board / hand / ply / unmoved / visited /
 //    igyoku / evaluate_at_game_end / bishop_exchange / description)
 // - 続く 9 行 x 9 セルが盤面。行は上 (1 段目) から、列は左 (9 筋) から
 // - `category: true` のセクションだけは例外で、グリッドを持たない (盤の形を持たない
@@ -17,7 +17,7 @@
 //   小文字 相手駒指定 / `[GS]` いずれか / `[!GS]` 除外 / `+P` 成駒
 // - `?` を頭に付けると**升をまたいだ OR** になる (`?r` = 印を付けた升のどこか 1 つに
 //   相手の飛車)。同じ駒指定の `?` セルは 1 つの要件にまとまる — 対振り持久戦のような
-//   「相手が振り飛車である」を書くための唯一の手段
+//   「相手の飛車が特定の範囲にいる」を書ける
 // - `#` と `//` から行末までコメント
 //
 // 中身は複数ファイルに分かれている: 中間表現と共通ユーティリティ (parser-types.ts) /
@@ -102,6 +102,7 @@ function finalizeSection(section: Section, endLine: number, results: ParsedDefin
     parent: section.parent,
     aliases: section.aliases,
     side: section.side,
+    opponentStyle: section.opponentStyle,
     category: section.category,
     placements,
     plyEq: section.plyEq,

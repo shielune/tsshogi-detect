@@ -84,6 +84,7 @@ export type ParsedDefinition = {
   readonly parent: string | null
   readonly aliases: readonly string[]
   readonly side: FormationSide | null
+  readonly opponentStyle: FormationSide | null
   /** 盤の形を持たない分類の節 (`category: true`)。placements は必ず空になる。 */
   readonly category: boolean
   readonly placements: readonly PlacementCell[]

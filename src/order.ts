@@ -36,6 +36,7 @@ export function priorityOf(definition: FormationDefinition): number {
  */
 function strictnessOf(definition: FormationDefinition): number {
   let count = definition.placements.length
+  if (definition.opponentStyle !== undefined && definition.opponentStyle !== 'either') count += 1
   if (definition.plyEq !== undefined) count += 1
   if (definition.plyMin !== undefined) count += 1
   if (definition.plyMax !== undefined) count += 1

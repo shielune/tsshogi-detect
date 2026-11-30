@@ -88,8 +88,10 @@ const proverbs = detectProverbsAtMove(move, before, position, techniques)
 打って揃えた形の排除（`noDrop`）、角交換の有無と仕掛けた側（`bishopExchange`）、
 成立を認める最終手（`finishMoves`）、系統を繋ぐだけの分類の節（`category`）、
 同時に成立したときの並び順（`priority`）を指定できる。
-居玉と持駒は DSL のヘッダで指定できる。
+居玉・持駒・相手の戦型は DSL のヘッダで指定できる。
 
+- `opponent_style: ibisha` は、成立局面で相手の未成飛車が相手から見て1〜4筋にあることを求める。
+  `furibisha` は5〜9筋。省略または `either` は制限なし。指定した範囲に飛車が1枚でもあれば成立する。
 - 居玉を条件にしないときは `igyoku:` を書かない。`igyoku: true` は居玉を要求し、
   従来どおり終局で評価する。`igyoku: false` は居玉ではないことを要求する。
   歩・角以外が初めて取られる前に玉が動いた局面から成立する。

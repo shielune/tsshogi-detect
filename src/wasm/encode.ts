@@ -8,6 +8,7 @@
 
 import { Color, PieceType, pieceTypes } from 'tsshogi'
 import type { BishopExchange, DefinitionFinishMove, FormationDefinition } from '../definition.ts'
+import { opponentRookRequirement } from '../opponent-style.ts'
 import { gateParents } from '../hierarchy.ts'
 import { definitionOrderTiers } from '../order.ts'
 import {
@@ -173,8 +174,10 @@ export function encodeDefinitions(definitions: readonly FormationDefinition[]): 
       )
     }
 
-    words.push(definition.placements.length)
-    for (const requirement of definition.placements) {
+    const rook = opponentRookRequirement(definition.opponentStyle)
+    const requirements = rook === undefined ? definition.placements : [...definition.placements, rook]
+    words.push(requirements.length)
+    for (const requirement of requirements) {
       words.push(
         ...encodeRequirement(requirement, { reject, int, coord, piece, mask, color, square }),
       )
